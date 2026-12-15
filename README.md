@@ -1,37 +1,58 @@
 # Automação de Testes: Urban Routes
 
-Este projeto consiste na automação de testes de ponta a ponta (E2E) para o serviço de transporte **Urban Routes**. O foco é validar o fluxo completo do usuário, desde a definição de rotas até a solicitação de um táxi com preferências específicas, garantindo confiabilidade e eficiência na experiência do usuário.
+Automação de testes de ponta a ponta (E2E) para o serviço de transporte **Urban Routes**, desenvolvida durante o bootcamp de QA da TripleTen. O projeto valida o fluxo completo do usuário, da definição da rota até a solicitação de um táxi com preferências específicas.
+
+## Objetivo
+
+Automatizar o fluxo de pedido de táxi para garantir que as funcionalidades críticas do aplicativo funcionem de forma confiável e possam ser reexecutadas a qualquer momento, reduzindo o esforço de testes de regressão manuais.
+
+## Resultado
+
+- 8 testes automatizados desenvolvidos, cobrindo o fluxo completo de pedido de táxi
+- Execução dos testes com Pytest, com a arquitetura organizada em Page Object Model (separação entre localizadores, ações e dados de teste)
+- Projeto aprovado na revisão da TripleTen
 
 ## Tecnologias Utilizadas
 
 - **Linguagem:** Python
-- **Framework de Testes:** Pytest
-- **Automação de Browser:** Selenium WebDriver
-- **Design Pattern:** Page Object Model (POM) para garantir modularidade e manutenção
+- **Framework de testes:** Pytest
+- **Automação de navegador:** Selenium WebDriver
+- **Padrão de projeto:** Page Object Model (POM)
+- **Controle de versão:** Git e GitHub
+- **IDE:** PyCharm
 
 ## Casos de Teste Automatizados
 
-O projeto cobre os seguintes cenários críticos de negócio:
-
-- **Definição de Rota:** Validação da inserção correta dos endereços de origem e destino.
-- **Seleção de Plano:** Verificação da escolha do plano "Comfort".
-- **Fluxo de Usuário:**
-    - Cadastro de número de telefone com validação de código via SMS.
-    - Adição de cartão de crédito.
-    - Inclusão de comentários para o motorista.
-    - Adição de itens extras (cobertor, lenços e sorvetes).
-- **Finalização:** Validação do surgimento da janela modal de busca de motorista após a confirmação do pedido.
+1. Definição da rota (endereços de origem e destino)
+2. Seleção do plano "Comfort"
+3. Preenchimento do número de telefone com código de confirmação por SMS
+4. Adição de cartão de crédito
+5. Comentário para o motorista
+6. Pedido de cobertor e lenços
+7. Pedido de 2 sorvetes
+8. Solicitação do táxi e verificação da janela modal de busca de carro
 
 ## Estrutura do Projeto
 
-- `pages/`: Contém as classes que mapeiam os elementos da interface (Page Objects).
-- `data/`: Arquivo de configuração com dados de teste (endereços, números, cartões).
-- `helpers/`: Funções auxiliares para operações como recuperação de código SMS.
-- `test_urban_routes.py`: Conjunto de testes automatizados executados pelo Pytest.
+- `main.py`: classe de testes executada pelo Pytest, com setup e teardown
+- `pages.py`: Page Object `UrbanRoutesPage`, com localizadores e métodos de interação
+- `data.py`: dados de teste (endereços, telefone, cartão, mensagem) e URL do servidor
+- `helpers.py`: funções auxiliares, como verificação do servidor e recuperação do código SMS
+- `requirements.txt`: dependências do projeto
 
 ## Como Executar
 
-1. Clone este repositório.
+1. Clone este repositório:
+   `git clone https://github.com/pimarcavalcante/QA-Brazil_Python_Automation.git`
 2. Instale as dependências:
-   ```bash
-   pip install -r requirements.txt
+   `pip install -r requirements.txt`
+3. Inicie o servidor do Urban Routes na plataforma da TripleTen e cole a URL gerada na constante `URBAN_ROUTES_URL`, em `data.py`
+4. Execute os testes:
+   `pytest main.py`
+
+## O que aprendi
+
+- Estruturar testes automatizados com o padrão Page Object Model
+- Escrever localizadores confiáveis (ID, CLASS_NAME, XPATH) e tratar esperas de elementos com Selenium
+- Organizar testes com Pytest (setup e teardown de classe)
+- Separar dados de teste do código de
