@@ -47,9 +47,10 @@ Automatizar o fluxo de pedido de táxi para garantir que as funcionalidades crí
 2. Instale as dependências:
    `pip install -r requirements.txt`
 3. Inicie o servidor do Urban Routes na plataforma da TripleTen e cole a URL gerada na constante `URBAN_ROUTES_URL`, em `data.py`
+   *(aplicativo de estudo, acessível apenas para alunos do bootcamp)*
 4. Execute os testes:
    `pytest main.py`
-
+   
 ## O que aprendi
 
 - Estruturar testes automatizados com o padrão Page Object Model
