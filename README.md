@@ -65,3 +65,4 @@ Automatizar o fluxo de pedido de táxi para garantir que as funcionalidades crí
 - Gerar relatório de execução em HTML
 - Parametrizar os testes com diferentes massas de dados
 - Executar os testes automaticamente com GitHub Actions
+
