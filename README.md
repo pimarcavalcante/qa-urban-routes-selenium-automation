@@ -56,4 +56,12 @@ Automatizar o fluxo de pedido de táxi para garantir que as funcionalidades crí
 - Estruturar testes automatizados com o padrão Page Object Model
 - Escrever localizadores confiáveis (ID, CLASS_NAME, XPATH) e tratar esperas de elementos com Selenium
 - Organizar testes com Pytest (setup e teardown de classe)
-- Separar dados de teste do código de
+- Separar dados de teste do código de teste
+- Usar Git e GitHub para versionar o projeto
+
+## Melhorias Possíveis
+
+- Adicionar cenários negativos (por exemplo, cartão inválido e telefone fora do formato)
+- Gerar relatório de execução em HTML
+- Parametrizar os testes com diferentes massas de dados
+- Executar os testes automaticamente com GitHub Actions
